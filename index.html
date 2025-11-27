@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>HELLO LowVision GAMES</title>
+<style>
+  :root{
+    --navy:#0a1a2f;
+    --bg:#ffffff;
+    --muted:#e9eef6;
+    --card-border:#d3d7dd;
+  }
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--navy);font-family: "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;}
+  
+  /* navbar */
+  .navbar{
+    position:sticky;top:0;background:var(--bg);border-bottom:1px solid #ebedf0;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;z-index:20;
+  }
+  .logo {font-weight:800;color:var(--navy);font-size:18px;letter-spacing:0.02em;}
+  .menu {font-size:14px;color:var(--navy);opacity:0.9;}
+  
+  /* hero section */
+  .hero{
+    text-align:center;padding:56px 20px 18px; animation:heroFade 1s ease both;
+  }
+  .hero .title{font-weight:900;color:var(--navy);font-size:40px;line-height:1.05;margin:0;}
+  .hero .catch{margin-top:14px;margin-left:auto;margin-right:auto;max-width:760px;color:var(--navy);font-size:18px;line-height:1.6;white-space:pre-line;padding:0 12px;}
+  
+  @keyframes heroFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  
+  /* description section */
+  .description{
+    text-align:center;max-width:720px;margin:0 auto 30px;padding:0 14px;
+  }
+  .description h2{font-size:24px;font-weight:700;margin-bottom:10px;}
+  .description p{font-size:16px;line-height:1.6;color:var(--navy);}
+  
+  /* grid */
+  .grid-wrap{max-width:1100px;margin:0 auto 60px;padding:0 14px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;}
+  .card{
+    background:var(--bg);border:1px solid var(--card-border);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .22s,box-shadow .22s;box-shadow:0 4px 10px rgba(10,26,47,0.06);
+  }
+  .card:focus{outline:3px solid rgba(10,26,47,0.08);}
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(10,26,47,0.12);}
+  .card img{width:100%;height:140px;object-fit:cover;background:#f0f0f0;display:block;}
+  .card .card-title{padding:10px 12px;font-weight:700;font-size:15px;color:var(--navy);}
+  
+  /* modal / detail */
+  .detailModal{position:fixed;inset:0;display:none;align-items:flex-start;justify-content:center;padding:22px;z-index:60;background:rgba(0,0,0,0.45);}
+  .detailInner{background:var(--bg);width:100%;max-width:720px;border-radius:12px;padding:14px;box-shadow:0 18px 40px rgba(10,26,47,0.3);max-height:92vh;overflow:auto;}
+  .detailHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .detailHeader h2{margin:0;font-size:20px;color:var(--navy);}
+  .closeBtn{background:#fff;border:1px solid var(--card-border);border-radius:8px;padding:6px 10px;cursor:pointer;}
+  .accessibility-list{margin:6px 0 14px;padding:0;list-style:none;color:var(--navy);line-height:1.6;}
+  .detailImg{width:100%;height:200px;object-fit:cover;border-radius:8px;}
+  .section-title{font-weight:700;margin-top:14px;margin-bottom:8px;color:var(--navy);}
+  .reviewForm input,.reviewForm textarea{width:100%;padding:10px;border:1px solid var(--card-border);border-radius:8px;font-size:15px;color:var(--navy);box-sizing:border-box;background:#fff;margin-bottom:8px;}
+  .reviewForm button{width:100%;padding:10px;border-radius:8px;border:none;background:var(--navy);color:#fff;font-weight:700;font-size:16px;cursor:pointer;}
+  .reviewsList{margin-top:8px;}
+  .reviewItem{padding:8px;border-top:1px dashed #e7e7e7;color:var(--navy);font-size:15px;}
+  
+  /* responsive spacing */
+  @media(min-width:900px){
+    .hero{padding:90px 20px 28px}
+    .hero .title{font-size:56px}
+    .card img{height:150px}
+  }
+  @media(max-width:360px){
+    .hero .title{font-size:32px}
+    .card img{height:120px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- navbar -->
+<div class="navbar" role="navigation" aria-label="メインナビゲーション">
+  <div class="logo">LowVision GAMES</div>
+  <div class="menu" aria-hidden="true">MENU</div>
+</div>
+
+<!-- HERO SECTION -->
+<header class="hero" role="banner">
+  <h1 class="title" aria-label="HELLO！ LowVision GAMES">
+    <span>HELLO！</span><br>
+    <span>LowVision</span><br>
+    <span>GAMES</span>
+  </h1>
+  <p class="catch">
+ちがう見え方。
+でも、同じ楽しさを。
+もっと多くの人に
+もっと自由にゲームを。
+  </p>
+</header>
+
+<!-- DESCRIPTION SECTION -->
+<section class="description">
+  <h2>HELLO!</h2>
+  <p>
+見え方が違っても楽しみたい気持ちはみんな同じ
+このサイトでは、少しでも弱視の方々がゲームを遊びやすくするための設定や情報などをまとめています！
+みなさんの「こうしたらよかった」「わたしはこんな工夫をしてるよ」というアイデアも大歓迎！
+みんなで一緒に心地よいゲーム環境を作っていきましょう
+  </p>
+</section>
+
+<!-- grid -->
+<main class="grid-wrap" role="main">
+  <section class="grid" id="gameGrid" aria-label="ゲーム一覧">
+    <!-- cards injected by JS -->
+  </section>
+</main>
+
+<!-- detail modal -->
+<div id="detailModal" class="detailModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="detailInner" role="document">
+    <div class="detailHeader">
+      <h2 id="detailTitle">Title</h2>
+      <button class="closeBtn" id="closeDetailBtn" aria-label="閉じる">閉じる</button>
+    </div>
+    <img id="detailImg" class="detailImg" alt="">
+    <div class="section-title">遊びやすさのポイント</div>
+    <ul id="detailAccess" class="accessibility-list"></ul>
+
+    <div class="section-title">レビューを投稿する</div>
+    <form class="reviewForm" id="reviewForm" onsubmit="return false;">
+      <input id="reviewName" type="text" placeholder="ニックネーム（任意）" aria-label="ニックネーム">
+      <textarea id="reviewComment" rows="4" placeholder="このゲームでの工夫や感想を教えてください" aria-label="コメント"></textarea>
+      <button id="submitReviewBtn">投稿する</button>
+    </form>
+
+    <div class="section-title">みんなのレビュー</div>
+    <div id="reviewsList" class="reviewsList" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+const games = [
+  {id:1,title:"スプラトゥーン3",image:"https://picsum.photos/640/420?seed=spla3",accessibility:["文字サイズ：メニュー拡大が可能","UIコントラスト：高めの表示が可能","色覚補正：色弱モードあり（視認性向上）"]},
+  {id:2,title:"ゼルダの伝説 ティアーズオブザキングダム",image:"https://picsum.photos/640/420?seed=zelda",accessibility:["文字サイズ：一部テキスト拡大","UIコントラスト：標準（手動で代替手段推奨）","ズーム：画面の一部拡大で見やすくする方法あり"]},
+  {id:3,title:"マリオカート8 デラックス",image:"https://picsum.photos/640/420?seed=mariokart",accessibility:["文字サイズ：ラージ表示が使いやすい","操作補助：自動アクセルなどで負担軽減","UIコントラスト：メニューの視認性が良い"]},
+  {id:4,title:"桃太郎電鉄（東西テストVer）",image:"https://picsum.photos/640/420?seed=momotetsu",accessibility:["文字サイズ：大きく表示可能な箇所あり","音声案内：駅名読み上げの工夫で有効","ルール表示：テキスト・注釈を拡大して参照可"]}
+];
+const STORAGE_KEY = 'lv_reviews_v1';
+const reviewsStore = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+function saveReviews(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(reviewsStore)); }
+function renderGrid(){
+  const grid = document.getElementById('gameGrid'); grid.innerHTML = '';
+  games.forEach(g=>{
+    const card = document.createElement('div'); card.className='card'; card.tabIndex=0;
+    card.setAttribute('role','button'); card.setAttribute('aria-pressed','false');
+    card.innerHTML=`<img src="${g.image}" alt="${g.title} の画像"><div class="card-title">${g.title}</div>`;
+    card.addEventListener('click',()=>openDetail(g.id));
+    card.addEventListener('keypress',e=>{if(e.key==='Enter'||e.key===' ')openDetail(g.id)});
+    grid.appendChild(card);
+  });
+}
+function openDetail(id){
+  const game=games.find(x=>x.id===id); if(!game) return;
+  document.getElementById('detailTitle').textContent=game.title;
+  const img=document.getElementById('detailImg'); img.src=game.image; img.alt=game.title+' の画像';
+  const list=document.getElementById('detailAccess'); list.innerHTML='';
+  game.accessibility.forEach(a=>{const li=document.createElement('li'); li.textContent=a; list.appendChild(li)});
+  renderReviews(id);
+  document.getElementById('detailModal').dataset.current=id;
+  document.getElementById('detailModal').style.display='flex';
+  document.getElementById('detailModal').setAttribute('aria-hidden','false');
+  setTimeout(()=>document.getElementById('reviewComment').focus(),200);
+}
+document.getElementById('closeDetailBtn').addEventListener('click',closeDetail);
+document.getElementById('detailModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeDetail()});
+function closeDetail(){
+  const modal=document.getElementById('detailModal'); modal.style.display='none'; modal.setAttribute('aria-hidden','true');
+  document.getElementById('reviewForm').reset();
+}
+function renderReviews(gameId){
+  const list=document.getElementById('reviewsList'); list.innerHTML='';
+  const arr=reviewsStore[gameId]||[];
+  if(arr.length===0){list.innerHTML='<div style="color:#555;padding:6px 0">レビューはまだありません</div>';return;}
+  arr.slice().reverse().forEach(r=>{
+    const div=document.createElement('div'); div.className='reviewItem';
+    const who=document.createElement('div'); who.style.fontWeight='700'; who.style.marginBottom='4px'; who.textContent=r.name||'匿名';
+    const txt=document.createElement('div'); txt.textContent=r.comment;
+    div.appendChild(who); div.appendChild(txt); list.appendChild(div);
+  });
+}
+document.getElementById('submitReviewBtn').addEventListener('click',()=>{
+  const name=document.getElementById('reviewName').value.trim()||'匿名';
+  const comment=document.getElementById('reviewComment').value.trim();
+  if(!comment){alert('コメントを入力してください');document.getElementById('reviewComment').focus();return;}
+  const gameId=parseInt(document.getElementById('detailModal').dataset.current,10);
+  if(!reviewsStore[gameId])reviewsStore[gameId]=[];
+  reviewsStore[gameId].push({name:name,comment:comment,ts:Date.now()});
+  saveReviews(); document.getElementById('reviewForm').reset(); renderReviews(gameId);
+  alert('レビューを受け付けました。ありがとうございます！');
+});
+renderGrid();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const modal=document.getElementById('detailModal'); if(modal.style.display==='flex')closeDetail()}});
+</script>
+
+</body>
+</html>
